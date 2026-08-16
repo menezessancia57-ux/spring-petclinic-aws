@@ -176,3 +176,50 @@ For additional details, please refer to the blog post [Hello DCO, Goodbye CLA: S
 ## License
 
 The Spring PetClinic sample application is released under version 2.0 of the [Apache License](https://www.apache.org/licenses/LICENSE-2.0).
+---
+
+# AWS Deployment
+
+## Project Deployment
+
+This Spring PetClinic application was deployed to AWS using:
+
+- **Amazon EC2** — application server
+- **Amazon RDS PostgreSQL** — database
+- **Spring Boot** — application framework
+- **systemd** — application service management
+
+## GitHub Repository
+
+https://github.com/menezessancia57-ux/spring-petclinic-aws
+
+## EC2 Application URL
+
+The deployed Spring PetClinic application is available at:
+
+http://13.63.176.219:8080
+
+The application runs on port `8080`.
+
+## RDS Database
+
+The application uses an Amazon RDS PostgreSQL database.
+
+**Database details:**
+
+- Engine: PostgreSQL
+- Database: `cafe_db`
+- Port: `5432`
+- RDS endpoint: `cafe-lab5-db.cp408ueg60es.eu-north-1.rds.amazonaws.com`
+
+The RDS database was successfully connected from the EC2 instance using PostgreSQL.
+
+## Database Connection
+
+The application is configured to use PostgreSQL:
+
+```properties
+database=postgres
+spring.datasource.url=jdbc:postgresql://cafe-lab5-db.cp408ueg60es.eu-north-1.rds.amazonaws.com:5432/cafe_db?sslmode=require
+spring.datasource.username=postgres
+spring.datasource.password=${DB_PASSWORD}
