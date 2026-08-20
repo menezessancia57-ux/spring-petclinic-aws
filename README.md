@@ -197,7 +197,7 @@ https://github.com/menezessancia57-ux/spring-petclinic-aws
 
 The deployed Spring PetClinic application is available at:
 
-http://13.63.176.219:8080
+http://16.171.181.227:8080
 
 The application runs on port `8080`.
 

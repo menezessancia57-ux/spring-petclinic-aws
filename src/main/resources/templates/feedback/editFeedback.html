@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Pet Feedback</title>
+</head>
+<body>
+
+<h1>Update Pet Feedback</h1>
+
+<form th:action="@{/feedback/update/{id}(id=${feedback.id})}" method="post">
+
+    <label>ID:</label>
+    <input type="text" th:value="${feedback.id}" disabled>
+    <br><br>
+
+    <label>Pet Name:</label>
+    <input type="text" name="petName" th:value="${feedback.petName}" required>
+    <br><br>
+
+    <label>Rating:</label>
+    <input type="number" name="rating" min="1" max="5"
+           th:value="${feedback.rating}" required>
+    <br><br>
+
+    <label>Follow-up needed:</label>
+    <input type="checkbox" name="isFollowUpNeeded"
+           th:checked="${feedback.isFollowUpNeeded}">
+    <br><br>
+
+    <label>Symptoms:</label>
+    <input type="text" name="symptoms"
+           th:value="${feedback.symptoms != null ? #strings.listJoin(feedback.symptoms, ', ') : ''}">
+    <br><br>
+
+    <label>Diagnosis:</label>
+    <input type="text" name="vetNotes"
+           th:value="${feedback.vetNotes != null ? feedback.vetNotes['diagnosis'] : ''}">
+    <br><br>
+
+    <label>Visit Date:</label>
+    <input type="date" name="visitDate" th:value="${feedback.visitDate}">
+    <br><br>
+
+    <button type="submit">Update Feedback</button>
+
+</form>
+
+<br>
+
+<a href="/feedback">Back to Feedback</a>
+
+</body>
+</html>

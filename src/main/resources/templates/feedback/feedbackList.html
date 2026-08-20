@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pet Feedback</title>
+</head>
+<body>
+
+<h1>Pet Feedback</h1>
+
+<h2>Create Feedback</h2>
+
+<form method="post" action="/feedback">
+
+    <label>ID:</label>
+    <input type="number" name="id" required>
+    <br><br>
+
+    <label>Pet Name:</label>
+    <input type="text" name="petName" required>
+    <br><br>
+
+    <label>Rating:</label>
+    <input type="number" name="rating" min="1" max="5" required>
+    <br><br>
+
+    <label>Follow-up needed:</label>
+    <input type="checkbox" name="isFollowUpNeeded" value="true">
+    <br><br>
+
+    <label>Symptom 1:</label>
+    <input type="text" name="symptoms">
+    <br><br>
+
+    <label>Symptom 2:</label>
+    <input type="text" name="symptoms">
+    <br><br>
+
+    <label>Diagnosis:</label>
+    <input type="text" name="vetNotes[diagnosis]">
+    <br><br>
+
+    <label>Treatment:</label>
+    <input type="text" name="vetNotes[treatment]">
+    <br><br>
+
+    <label>Visit Date:</label>
+    <input type="date" name="visitDate">
+    <br><br>
+
+    <button type="submit">Create Feedback</button>
+
+</form>
+
+<hr>
+
+<h2>Existing Feedback</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Pet Name</th>
+        <th>Rating</th>
+        <th>Follow-up</th>
+        <th>Visit Date</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="feedback : ${feedbackList}">
+        <td th:text="${feedback.id}"></td>
+        <td th:text="${feedback.petName}"></td>
+        <td th:text="${feedback.rating}"></td>
+        <td th:text="${feedback.isFollowUpNeeded}"></td>
+        <td th:text="${feedback.visitDate}"></td>
+        <td>
+            <a th:href="@{/feedback/edit/{id}(id=${feedback.id})}">
+                <button type="button">Edit</button>
+            </a>
+
+            <form th:action="@{/feedback/delete/{id}(id=${feedback.id})}" method="post">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>
